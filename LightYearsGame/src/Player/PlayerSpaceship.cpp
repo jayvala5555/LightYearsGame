@@ -3,8 +3,8 @@
 #include <framework/Core.h>
 #include <framework/MathUtility.h>
 
+#include "Weapon/BulletShooter.h"
 #include "Player/PlayerSpaceship.h"
-
 
 namespace ly
 {
@@ -50,6 +50,10 @@ void PlayerSpaceship::shoot()
         mShooter->shoot();
     }
 }
+
+//////////////////////////////////////////////////////////////////////
+
+PlayerSpaceship::~PlayerSpaceship() = default;
 
 //////////////////////////////////////////////////////////////////////
 

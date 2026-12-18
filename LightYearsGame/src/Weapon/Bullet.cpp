@@ -57,7 +57,7 @@ void Bullet::tick(float deltaT)
 
 void Bullet::move(float deltaT)
 {
-    addLocationOffset(mOwner->getForwardDirection() * mSpeed * deltaT);
+    Actor::addLocationOffset(mOwner->getForwardDirection() * mSpeed * deltaT);
 }
 
 //////////////////////////////////////////////////////////////////////

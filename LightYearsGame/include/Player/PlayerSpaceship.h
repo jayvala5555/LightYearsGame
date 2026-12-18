@@ -1,11 +1,11 @@
 #pragma once
 
 #include "Spaceship/Spaceship.h"
-#include "Weapon/BulletShooter.h"
 
 namespace ly
 {
 
+class BulletShooter;
 class PlayerSpaceship : public Spaceship
 {
 
@@ -22,6 +22,9 @@ public:
     virtual void tick(float deltaT) override;
     // shoot.
     virtual void shoot() override;
+
+    // destructor.
+    ~PlayerSpaceship();
 
 private:
     // handle user buttons input.
