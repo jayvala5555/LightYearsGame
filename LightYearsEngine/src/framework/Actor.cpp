@@ -172,7 +172,7 @@ World* Actor::getWorld() const
 
 //////////////////////////////////////////////////////////////////////
 
-bool Actor::isActorOutOfWinBounds() const
+bool Actor::isOutOfWinBounds() const
 {
     if ((getLocation().x - (getGlobalBounds().width / 2) > getWindowSize().x)
         || (getLocation().x + (getGlobalBounds().width / 2) < 0))

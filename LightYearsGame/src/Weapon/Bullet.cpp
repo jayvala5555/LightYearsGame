@@ -47,9 +47,9 @@ void Bullet::tick(float deltaT)
     Actor::tick(deltaT);
     move(deltaT);
 
-    if (isActorOutOfWinBounds())
+    if (Actor::isOutOfWinBounds())
     {
-        destroy();
+        Actor::destroy();
     }
 }
 

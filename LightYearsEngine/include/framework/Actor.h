@@ -47,7 +47,7 @@ public:
     // get world having this actor.
     World* getWorld() const;
     // check if actor is out of window;
-    bool isActorOutOfWinBounds() const;
+    bool isOutOfWinBounds() const;
 
     // begin play for child class.
     virtual void beginPlay();
