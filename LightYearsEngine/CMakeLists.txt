@@ -1,3 +1,4 @@
+# in future need to remove necessity of individual filepaths
 add_library(${LIGHT_YEARS_ENGINE_TARGET_NAME} STATIC
     ${CMAKE_CURRENT_SOURCE_DIR}/include/framework/Application.h
     ${CMAKE_CURRENT_SOURCE_DIR}/src/framework/Application.cpp
@@ -29,6 +30,8 @@ target_include_directories(${LIGHT_YEARS_ENGINE_TARGET_NAME} PUBLIC
 )
 
 include(FetchContent)
+
+# SFML framework setup.
 set(SFML_LIB_NAME SFML)
 
 FetchContent_Declare(
@@ -45,18 +48,19 @@ target_link_libraries(${LIGHT_YEARS_ENGINE_TARGET_NAME} PUBLIC sfml-window)
 target_link_libraries(${LIGHT_YEARS_ENGINE_TARGET_NAME} PUBLIC sfml-system)
 target_link_libraries(${LIGHT_YEARS_ENGINE_TARGET_NAME} PUBLIC sfml-audio)
 
-# set(BOX2D_LIB_NAME Box2D)
+# Box2D framework setup.
+set(BOX2D_LIB_NAME Box2D)
 
-# FetchContent_Declare(
-#     ${BOX2D_LIB_NAME}
-#     GIT_REPOSITORY https://github.com/erincatto/box2d
-#     GIT_TAG v2.4.1
-#     GIT_SHALLOW FALSE
-# )
+FetchContent_Declare(
+    ${BOX2D_LIB_NAME}
+    GIT_REPOSITORY https://github.com/erincatto/box2d
+    GIT_TAG v2.4.1
+    GIT_SHALLOW FALSE
+)
 
-# FetchContent_MakeAvailable(${BOX2D_LIB_NAME})
+FetchContent_MakeAvailable(${BOX2D_LIB_NAME})
 
-# target_link_libraries(${LIGHT_YEARS_ENGINE_TARGET_NAME} PUBLIC box2d)
+target_link_libraries(${LIGHT_YEARS_ENGINE_TARGET_NAME} PUBLIC box2d)
 
 # function to copy lib DLL files to executable folder after building
 function(CopyLibToTarget LIB_NAME TARGET_NAME)
