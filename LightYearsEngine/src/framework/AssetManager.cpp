@@ -5,6 +5,8 @@ namespace ly
 
 lyUP<AssetManager> AssetManager::assetManager{nullptr};
 
+//////////////////////////////////////////////////////////////////////
+
 AssetManager::AssetManager()
     : mRootDir {}
 {

@@ -5,11 +5,11 @@
 namespace ly
 {
 
-// singleton class implementation
+// singleton class implementation.
 class AssetManager
 {
 public:
-    // get asset manager instance.
+    // get single global asset manager instance.
     static AssetManager& get();
     // load texture from path.
     lySP<sf::Texture> loadTexture(const std::string& path);
