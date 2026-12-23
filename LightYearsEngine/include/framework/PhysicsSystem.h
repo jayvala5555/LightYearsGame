@@ -23,7 +23,7 @@ private:
     static lyUP<PhysicsSystem> physicsSystem;
     // box2D physics word holder.
     b2World mPhysicsWorld;
-    // scale value;
+    // scale value.
     float mPhysicsScale;
 };
     

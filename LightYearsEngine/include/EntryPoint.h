@@ -1,9 +1,11 @@
 #pragma once
 #include "framework/Application.h"
 
+// main application entry point.
 namespace ly
 {
-    class Application;
+
+class Application;
     
 } // namespace ly
 
