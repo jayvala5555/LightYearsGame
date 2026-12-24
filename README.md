@@ -45,28 +45,27 @@ The goal is to design, build, and polish a complete game while gaining a deeper 
 | Language | C++ |
 | Build System | CMake |
 | Graphics | SFML |
-| Physics | SFML |
+| Physics | Box2D |
 | Platform | Linux |
 
 SFML = Simple and Fast Multimedia Library
 
-<!-- ---
+---
 
 ## 📂 Repository Structure
 
 ```text
-LightYearsGame/
-│
-├── docs/           # Development notes and design documents
-├── assets/         # Textures, audio, fonts, models, etc.
-├── src/            # Source code
-├── include/        # Header files
-├── tests/          # Unit and integration tests
-├── tools/          # Development utilities
+LightYears/
+├── CMakeLists.txt
+├── LightYearsEngine/
+├── LightYearsGame/
+│   ├── assets/
+│   ├── include/
+│   └── src/
 └── README.md
 ```
 
----
+<!-- ---
 
 ## 📈 Development Progress
 
