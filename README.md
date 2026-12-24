@@ -5,6 +5,7 @@ Building a  game from scratch using C++.
 ![C++](https://img.shields.io/badge/C%2B%2B-14-blue)
 ![CMake](https://img.shields.io/badge/CMake-3.28.3-green)
 ![SFML](https://img.shields.io/badge/SFML-2.5.1-yellow)
+![Box2D](https://img.shields.io/badge/Box2D-2.5.1-2ea44f)
 ![Status](https://img.shields.io/badge/Status-In%20Development-orange)
 
 ## 🎮 About
@@ -99,6 +100,36 @@ LightYears/
 - [ ] Final balancing
 - [ ] Documentation
 - [ ] Public release -->
+
+---
+
+## Build Instructions
+
+Follow these steps to compile and run the application from source.
+
+1. **Clone the repository:**
+    ```bash
+    git clone https://github.com/jayvala5555/LightYearsGame.git
+    cd LightYearsGame
+    ```
+
+2. **Install system dependencies (Ubuntu/Debian):**
+    ```bash
+    sudo apt update
+    sudo apt install -y build-essential cmake git
+    ```
+
+3. **Configure and build the project:**
+    ```bash
+    mkdir build && cd build
+    cmake -S . -B build
+    cmake --build build -j
+    ```
+
+4. **Run the application:**
+    ```bash
+    ./build/LightYearsGame/LightYearsGame
+    ```
 
 ---
 
