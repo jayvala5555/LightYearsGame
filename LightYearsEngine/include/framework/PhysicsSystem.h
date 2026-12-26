@@ -13,6 +13,8 @@ class PhysicsSystem
 public:
     // get single global physics system reference.
     static PhysicsSystem& get();
+    // step loop.
+    void step(float deltaT);
 
 protected:
     // constructor.
@@ -25,6 +27,10 @@ private:
     b2World mPhysicsWorld;
     // scale value.
     float mPhysicsScale;
+    // how frequent update velocity loop.
+    int mVelocityIterations;
+    // how frequent update position loop.
+    int mPositionIterations;
 };
     
 } // namespace ly

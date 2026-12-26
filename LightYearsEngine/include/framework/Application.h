@@ -34,6 +34,8 @@ private:
     void tickInternal(float deltaT);
     // render screen internal.
     void renderInternal();
+    // calculate physics internal.
+    void physicsTickInternal(float deltaT);
 
     // main window disply. (SFML)
     sf::RenderWindow mWindow;

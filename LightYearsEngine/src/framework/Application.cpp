@@ -1,6 +1,7 @@
 #include "framework/Application.h"
 #include "framework/World.h"
 #include "framework/AssetManager.h"
+#include "framework/PhysicsSystem.h"
 
 namespace ly
 {
@@ -59,6 +60,8 @@ void Application::tickInternal(float deltaT)
     }
     // std::cout << "ticking at frame rate : " << 1.f/deltaT << std::endl;
 
+    physicsTickInternal(deltaT);
+
     if (mCleanCycleClk.getElapsedTime().asSeconds() >= mCleanCycleInterval)
     {
         mCleanCycleClk.restart();
@@ -81,6 +84,13 @@ void Application::renderInternal()
     render();
 
     mWindow.display();
+}
+
+//////////////////////////////////////////////////////////////////////
+
+void Application::physicsTickInternal(float deltaT)
+{
+    PhysicsSystem::get().step(deltaT);
 }
 
 //////////////////////////////////////////////////////////////////////
