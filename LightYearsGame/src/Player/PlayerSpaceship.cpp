@@ -90,7 +90,7 @@ void PlayerSpaceship::handleInput()
 
 void PlayerSpaceship::consumeInput(float deltaT)
 {
-    setVelocity(mMoveInput * mSpeed);
+    Spaceship::setVelocity(mMoveInput * mSpeed);
     mMoveInput.x = 0.f;
     mMoveInput.y = 0.f;
 }
@@ -113,14 +113,14 @@ void PlayerSpaceship::normalizeInput()
 
 void PlayerSpaceship::clampInputOnEdge()
 {
-    if ((getLocation().x + (getGlobalBounds().width / 2) > getWindowSize().x && mMoveInput.x == 1.f)
-        || (getLocation().x - (getGlobalBounds().width / 2) < 0 && mMoveInput.x == -1.f))
+    if ((Actor::getLocation().x + (Actor::getGlobalBounds().width / 2) > Actor::getWindowSize().x && mMoveInput.x == 1.f)
+        || (Actor::getLocation().x - (Actor::getGlobalBounds().width / 2) < 0 && mMoveInput.x == -1.f))
     {
         mMoveInput.x = 0.f;
     }
 
-    if ((getLocation().y + (getGlobalBounds().height / 2) > getWindowSize().y && mMoveInput.y == 1.f)
-        || (getLocation().y - (getGlobalBounds().height / 2) < 0 && mMoveInput.y == -1.f))
+    if ((Actor::getLocation().y + (Actor::getGlobalBounds().height / 2) > Actor::getWindowSize().y && mMoveInput.y == 1.f)
+        || (Actor::getLocation().y - (Actor::getGlobalBounds().height / 2) < 0 && mMoveInput.y == -1.f))
     {
         mMoveInput.y = 0.f;
     }

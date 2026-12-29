@@ -15,7 +15,7 @@ Spaceship::Spaceship(World *owningWorld, const std::string &texturePath)
 void Spaceship::tick(float deltaT)
 {
     Actor::tick(deltaT);
-    addLocationOffset(getVelocity() * deltaT);
+    Actor::addLocationOffset(getVelocity() * deltaT);
 }
 
 //////////////////////////////////////////////////////////////////////

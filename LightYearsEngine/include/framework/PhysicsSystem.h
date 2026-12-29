@@ -13,7 +13,7 @@ class PhysicsSystem
 public:
     // get single global physics system reference.
     static PhysicsSystem& get();
-    // step loop.
+    // step loop for physics system.
     void step(float deltaT);
 
 protected:
