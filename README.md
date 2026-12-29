@@ -59,10 +59,15 @@ SFML = Simple and Fast Multimedia Library
 LightYears/
 ├── CMakeLists.txt
 ├── LightYearsEngine/
+|   ├── include/
+│   ├── src/
+|   └── CMakeLists.txt
 ├── LightYearsGame/
 │   ├── assets/
 │   ├── include/
-│   └── src/
+│   ├── src/
+|   └── CMakeLists.txt
+|── .gitignore
 └── README.md
 ```
 
