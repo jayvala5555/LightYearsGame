@@ -6,6 +6,7 @@
 namespace ly
 {
 
+class Actor;
 // singleton class implementation.
 class PhysicsSystem
 {
@@ -15,6 +16,11 @@ public:
     static PhysicsSystem& get();
     // step loop for physics system.
     void step(float deltaT);
+    // adding new body to the physics system.
+    b2Body* addBody(Actor* listener);
+
+    // get physics system scale multiplier.
+    float getPhysicsScale() const;
 
 protected:
     // constructor.
