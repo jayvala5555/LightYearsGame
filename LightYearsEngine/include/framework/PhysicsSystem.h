@@ -17,7 +17,9 @@ public:
     // step loop for physics system.
     void step(float deltaT);
     // adding new body to the physics system.
-    b2Body* addBody(Actor* listener);
+    b2Body* addListener(Actor* listener);
+    // removing specific body to the physics system.
+    void removeListener(b2Body* bodyToRemove);
 
     // get physics system scale multiplier.
     float getPhysicsScale() const;

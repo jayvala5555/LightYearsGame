@@ -3,6 +3,7 @@
 #include "framework/AssetManager.h"
 #include "framework/MathUtility.h"
 #include "framework/World.h"
+#include "framework/PhysicsSystem.h"
 
 namespace ly
 {
@@ -114,6 +115,22 @@ void Actor::addRotationOffset(float offsetRot)
 
 //////////////////////////////////////////////////////////////////////
 
+void Actor::setEnablePhysics(bool enable)
+{
+    mPhysicsEnabled = enable;
+
+    if (mPhysicsEnabled)
+    {
+        initializePhysics();
+    }
+    else
+    {
+        uninitializePhysics();
+    }
+}
+
+//////////////////////////////////////////////////////////////////////
+
 sf::Vector2f Actor::getLocation() const
 {
     return mSprite.getPosition();
@@ -195,6 +212,26 @@ void Actor::centerPivot()
 {
     sf::FloatRect bound = mSprite.getGlobalBounds();
     mSprite.setOrigin(bound.width/2.f, bound.height/2.f);
+}
+
+//////////////////////////////////////////////////////////////////////
+
+void Actor::initializePhysics()
+{
+    if (!mPhysicsBody)
+    {
+        mPhysicsBody =  PhysicsSystem::get().addListener(this);
+    }
+}
+
+//////////////////////////////////////////////////////////////////////
+
+void Actor::uninitializePhysics()
+{
+    if (mPhysicsBody)
+    {
+        PhysicsSystem::get().removeListener(mPhysicsBody);
+    }
 }
 
 //////////////////////////////////////////////////////////////////////

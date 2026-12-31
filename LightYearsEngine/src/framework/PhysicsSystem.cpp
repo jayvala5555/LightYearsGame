@@ -31,7 +31,7 @@ void PhysicsSystem::step(float deltaT)
 
 //////////////////////////////////////////////////////////////////////
 
-b2Body* PhysicsSystem::addBody(Actor* listener)
+b2Body* PhysicsSystem::addListener(Actor* listener)
 {
     if (listener->isPendingDestroy())
         return nullptr;
@@ -61,6 +61,11 @@ b2Body* PhysicsSystem::addBody(Actor* listener)
     body->CreateFixture(&fixtureDef);
 
     return body;
+}
+
+void PhysicsSystem::removeListener(b2Body *bodyToRemove)
+{
+    // TODO : implement removal of physics body
 }
 
 //////////////////////////////////////////////////////////////////////

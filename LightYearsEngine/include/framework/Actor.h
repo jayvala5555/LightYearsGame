@@ -4,6 +4,7 @@
 #include "framework/Core.h"
 #include "framework/Object.h"
 
+class b2Body;
 namespace ly
 {
 
@@ -31,6 +32,8 @@ public:
     void addLocationOffset(const sf::Vector2f& offsetLoc);
     // add offset in current rotation.
     void addRotationOffset(float offsetRot);
+    // set actor need physics body or not.
+    void setEnablePhysics(bool enable);
 
     // get current position.
     sf::Vector2f getLocation() const;
@@ -60,6 +63,10 @@ public:
 private:
     // change pivot at center of actor.
     void centerPivot();
+    // initialize physics for actor.
+    void initializePhysics();
+    // uninitialize physics for actor.
+    void uninitializePhysics();
 
     // owner world of actor.
     World* mOwningWorld;
@@ -69,6 +76,10 @@ private:
     sf::Sprite mSprite;
     // texture for sprite.
     lySP<sf::Texture> mTexture;
+    // variable for enabling physics.
+    bool mPhysicsEnabled;
+    // physics body of actor.
+    b2Body* mPhysicsBody;
 
 };
 
